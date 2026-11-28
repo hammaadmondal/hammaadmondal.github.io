@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Irish housing dashboard: prices, mortgages, supply | Hammaad Mondal</title>
+<meta name="description" content="Irish house prices, mortgage rates, new home completions and rents, refreshed every weekday from CSO and ECB data.">
+<meta name="theme-color" content="#15171b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2315171b'/%3E%3Crect x='6' y='20' width='5' height='6' fill='%238fc4b2'/%3E%3Crect x='13' y='14' width='5' height='12' fill='%238fc4b2'/%3E%3Crect x='20' y='7' width='5' height='19' fill='%238fc4b2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="masthead">
+<div class="wrap">
+<a class="brand" href="/"><span class="mark">HM</span>Hammaad Mondal<small>Equity Research</small></a>
+<nav class="nav" aria-label="Main">
+<a href="/">Home</a>
+<a href="/reports/">Reports</a>
+<a href="/tools/" aria-current="page">Tools</a>
+<a href="/about/">About</a>
+<a href="/resume/">Resume</a>
+<a href="/disclosures/">Disclosures</a>
+</nav>
+</div>
+</header>
+
+<main>
+<section class="band">
+<div class="wrap hero compact">
+<p class="kicker"><a href="/tools/" style="color:inherit;text-decoration:none">Tools</a> &middot; Ireland</p>
+<h1>Irish housing</h1>
+<p class="lede">House prices, mortgage rates, new supply and rents: the numbers behind Irish bank lending and the housebuilders. Refreshed automatically every weekday from CSO and ECB data.</p>
+<p class="status" id="status" style="margin-top:18px;color:var(--on-dark-2)">Loading data&hellip;</p>
+</div>
+</section>
+
+<section class="wrap section" style="padding-top:44px">
+<div class="section-head"><div><p class="kicker">Latest</p><h2>Key readings</h2></div><p>Each reading shows the month or quarter it refers to.</p></div>
+<div class="tiles" id="tiles"></div>
+</section>
+
+<section class="wrap section">
+<div class="section-head"><div><p class="kicker">History</p><h2>Prices, rates and supply</h2></div>
+<div class="range" role="group" aria-label="Time range" id="range">
+<button type="button" data-y="3">3Y</button><button type="button" data-y="5">5Y</button><button type="button" data-y="10" aria-pressed="true">10Y</button><button type="button" data-y="0">Max</button>
+</div></div>
+<div class="chart-grid">
+<div class="chart" id="cIndex"><div class="chart-head"><h3>Residential property prices (2015 = 100)</h3><div class="key" data-key></div></div><p class="src">Source: CSO, Residential Property Price Index (HPM09). Based on stamp duty returns for market-price purchases.</p></div>
+<div class="chart" id="cYoy"><div class="chart-head"><h3>House price inflation, % a year</h3><div class="key" data-key></div></div><p class="src">Source: CSO (HPM09); 12-month change calculated.</p></div>
+<div class="chart" id="cMort"><div class="chart-head"><h3>Interest rate on new mortgages</h3><div class="key" data-key></div></div><p class="src">Source: ECB MFI interest rate statistics (MIR, lending for house purchase, new loans); ECB deposit facility rate.</p></div>
+<div class="chart" id="cComp"><div class="chart-head"><h3>New homes completed</h3><div class="key" data-key></div></div><p class="src">Source: CSO, New Dwelling Completions (NDQ01). Bars: each quarter; line: total over the last four quarters.</p></div>
+<div class="chart" id="cRent"><div class="chart-head"><h3>Rents vs overall inflation, % a year</h3><div class="key" data-key></div></div><p class="src">Source: Eurostat via ECB, HICP for Ireland: actual rentals for housing (041000) and all items.</p></div>
+<div class="chart" id="cDub"><div class="chart-head"><h3>Dublin vs the rest of the country</h3><div class="key" data-key></div></div><p class="src">Source: CSO (HPM09). Gap in percentage points between Dublin and outside-Dublin house price inflation.</p></div>
+</div>
+</section>
+
+<section class="wrap section">
+<div class="section-head"><div><p class="kicker">Reading the dashboard</p><h2>Why it matters for the research</h2></div></div>
+<div class="grid3">
+<div class="card"><div class="n">Banks</div><h3>Mortgage pricing</h3><p>Irish banks price new mortgages off their funding cost and competition. The gap between Irish and euro area mortgage rates shows how much of the ECB's moves get passed on, a key driver of net interest income at AIB.</p></div>
+<div class="card"><div class="n">Supply</div><h3>Completions</h3><p>Prices keep rising when supply lags household formation. The four-quarter total smooths out the lumpy quarterly numbers and is the figure to compare with government housing targets.</p></div>
+<div class="card"><div class="n">Affordability</div><h3>Prices vs incomes</h3><p>Rising prices are sustainable if wages keep pace. Compare house price inflation here with earnings growth on the <a href="/tools/irish-economy/">Irish economy</a> page.</p></div>
+</div>
+<p class="disclaimer">Student work, not investment advice. Data are published by the CSO, Eurostat and the ECB and refreshed on weekdays by an automated job; check the original source before relying on any figure. <span id="fails"></span> See <a href="/disclosures/">Disclosures</a>.</p>
+</section>
+</main>
+
+
+<footer>
+<div class="wrap">
+<div class="foot-top">
+<div>
+<div class="foot-name">Hammaad Mondal</div>
+<p style="margin-top:6px">MSc Finance, UCD Michael Smurfit Graduate Business School &middot; Dublin</p>
+</div>
+<div class="foot-links">
+<a href="mailto:hammaadmondal@gmail.com">hammaadmondal@gmail.com</a>
+<a href="https://www.linkedin.com/in/hammaadmondal">LinkedIn</a>
+<a href="/resume/">Resume</a>
+<a href="/disclosures/">Disclosures</a>
+</div>
+</div>
+<div class="foot-bottom">
+<p>Student work, not investment advice. Ratings and price targets are illustrative and date-stamped. See <a href="/disclosures/">Disclosures</a>.</p>
+<p>&copy; 2026 Hammaad Mondal</p>
+</div>
+</div>
+</footer>
+
+<script src="/tools/chart.js"></script>
+<script src="/tools/dash.js"></script>
+<script>
+(function () {
+  var C = Dash.C, P = Dash.pts, G = Dash.get;
+  var pct = function (v) { return v.toFixed(1) + "%"; };
+  Dash.load(function (D) {
+    var t = [];
+    [["ie.rppi_nat.yoy", "House prices, national"], ["ie.rppi_dub.yoy", "House prices, Dublin"], ["ie.rppi_exd.yoy", "House prices, outside Dublin"]].forEach(function (x) {
+      var s = G(x[0]); if (!s) return;
+      var a = Dash.ago(s, 12);
+      t.push({ label: x[1], value: Dash.sign(s.latest[1]) + pct(Math.abs(s.latest[1])), sub: "a year" + (a ? " (was " + pct(a[1]) + ")" : ""), when: Dash.when(s) });
+    });
+    var n = G("ie.rppi_nat.index");
+    if (n) {
+      var peak = n.obs.filter(function (o) { return o[0] < "2009"; }).reduce(function (a, b) { return b[1] > a[1] ? b : a; }, [null, -1]);
+      if (peak[0]) { var g = (n.latest[1] / peak[1] - 1) * 100; t.push({ label: "National prices vs pre-crash peak", value: Dash.sign(g) + pct(Math.abs(g)), sub: "peak " + fmtMonth(Dash.ts(peak[0])), when: Dash.when(n) }); }
+    }
+    var mi = G("ie.mort_ie"), me = G("ie.mort_ea");
+    if (mi) { var a = Dash.ago(mi, 12); t.push({ label: "New mortgage rate, Ireland", value: mi.latest[1].toFixed(2) + "%", sub: a ? Dash.bp(mi.latest[1] - a[1]) + " on a year" : "", when: Dash.when(mi) }); }
+    if (mi && me) {
+      var em = {}; me.obs.forEach(function (o) { em[o[0]] = o[1]; });
+      var gap = em[mi.latest[0]] != null ? mi.latest[1] - em[mi.latest[0]] : null;
+      if (gap != null) t.push({ label: "Ireland vs euro area", value: Dash.sign(gap) + Math.abs(Math.round(gap * 100)) + "bp", sub: "euro area " + em[mi.latest[0]].toFixed(2) + "%", when: Dash.when(mi) });
+    }
+    var c = G("ie.completions.rolling");
+    if (c) { var ca = Dash.ago(c, 4), cg = ca ? (c.latest[1] / ca[1] - 1) * 100 : null; t.push({ label: "Homes completed, last 4 quarters", value: Math.round(c.latest[1]).toLocaleString("en-IE"), sub: cg != null ? "<b>" + Dash.sign(cg) + Math.abs(cg).toFixed(1) + "%</b> on a year" : "", when: "4 quarters to " + Dash.when(c) }); }
+    var r = G("ie.rent_infl");
+    if (r) { var ra = Dash.ago(r, 12); t.push({ label: "Rent inflation", value: pct(r.latest[1]), sub: ra ? "a year (was " + pct(ra[1]) + ")" : "a year", when: Dash.when(r) }); }
+    Dash.tiles("tiles", t);
+  });
+
+  Dash.plot("cIndex", function () { return [
+    { name: "National", color: C.green, points: P("ie.rppi_nat.index") },
+    { name: "Dublin", color: C.ink, points: P("ie.rppi_dub.index") },
+    { name: "Outside Dublin", color: C.amber, points: P("ie.rppi_exd.index") }]; },
+    { yUnit: "", yFmt: function (v) { return v.toFixed(1); } });
+  Dash.plot("cYoy", function () { return [
+    { name: "National", color: C.green, points: P("ie.rppi_nat.yoy") },
+    { name: "Dublin", color: C.ink, points: P("ie.rppi_dub.yoy") },
+    { name: "Outside Dublin", color: C.amber, points: P("ie.rppi_exd.yoy") }]; });
+  Dash.plot("cMort", function () { return [
+    { name: "Ireland", color: C.green, points: P("ie.mort_ie") },
+    { name: "Euro area", color: C.blue, points: P("ie.mort_ea") },
+    { name: "ECB deposit rate", color: C.ink, dash: true, points: P("series.ecb_dfr") }]; },
+    { yFmt: function (v) { return v.toFixed(2) + "%"; } });
+  Dash.plot("cComp", function () { return [
+    { name: "Per quarter", color: C.soft, tipColor: C.green, points: P("ie.completions.quarter") },
+    { name: "Last four quarters", color: C.green, points: P("ie.completions.rolling") }]; },
+    { bars: true, tipX: fmtQ, yUnit: "", yTick: function (v) { return v >= 1000 ? (v / 1000) + "k" : String(v); }, yFmt: function (v) { return Math.round(v).toLocaleString("en-IE"); } });
+  Dash.plot("cRent", function () { return [
+    { name: "Rents", color: C.green, points: P("ie.rent_infl") },
+    { name: "All items", color: C.ink, points: P("series.ie_hicp") }]; });
+  Dash.plot("cDub", function () {
+    var o = {}; P("ie.rppi_exd.yoy").forEach(function (p) { o[p[0]] = p[1]; });
+    return [{ name: "Dublin minus outside Dublin", color: C.green, points: P("ie.rppi_dub.yoy").filter(function (p) { return o[p[0]] != null; }).map(function (p) { return [p[0], +(p[1] - o[p[0]]).toFixed(2)]; }) }]; },
+    { yUnit: "", yFmt: function (v) { return Dash.sign(v) + Math.abs(v).toFixed(1) + "pts"; }, ref: [{ y: 0, label: "" }] });
+})();
+</script>
+</body>
+</html>

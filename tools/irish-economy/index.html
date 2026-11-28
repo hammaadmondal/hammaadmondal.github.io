@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Irish economy dashboard: GNI*, demand, jobs and pay | Hammaad Mondal</title>
+<meta name="description" content="Ireland's modified GNI, modified domestic demand, unemployment, earnings and bond yields, refreshed every weekday from CSO and ECB data.">
+<meta name="theme-color" content="#15171b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2315171b'/%3E%3Crect x='6' y='20' width='5' height='6' fill='%238fc4b2'/%3E%3Crect x='13' y='14' width='5' height='12' fill='%238fc4b2'/%3E%3Crect x='20' y='7' width='5' height='19' fill='%238fc4b2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="masthead">
+<div class="wrap">
+<a class="brand" href="/"><span class="mark">HM</span>Hammaad Mondal<small>Equity Research</small></a>
+<nav class="nav" aria-label="Main">
+<a href="/">Home</a>
+<a href="/reports/">Reports</a>
+<a href="/tools/" aria-current="page">Tools</a>
+<a href="/about/">About</a>
+<a href="/resume/">Resume</a>
+<a href="/disclosures/">Disclosures</a>
+</nav>
+</div>
+</header>
+
+<main>
+<section class="band">
+<div class="wrap hero compact">
+<p class="kicker"><a href="/tools/" style="color:inherit;text-decoration:none">Tools</a> &middot; Ireland</p>
+<h1>Irish economy</h1>
+<p class="lede">Irish GDP is distorted by the multinationals based here, so this dashboard tracks the measures the CSO, the Central Bank and Irish analysts rely on instead: modified GNI, modified domestic demand, jobs and pay. Refreshed automatically every weekday from CSO and ECB data.</p>
+<p class="status" id="status" style="margin-top:18px;color:var(--on-dark-2)">Loading data&hellip;</p>
+</div>
+</section>
+
+<section class="wrap section" style="padding-top:44px">
+<div class="section-head"><div><p class="kicker">Latest</p><h2>Key readings</h2></div><p>Each reading shows the month, quarter or year it refers to.</p></div>
+<div class="tiles" id="tiles"></div>
+</section>
+
+<section class="wrap section">
+<div class="section-head"><div><p class="kicker">History</p><h2>Output, jobs and pay</h2></div>
+<div class="range" role="group" aria-label="Time range" id="range">
+<button type="button" data-y="3">3Y</button><button type="button" data-y="5">5Y</button><button type="button" data-y="10" aria-pressed="true">10Y</button><button type="button" data-y="0">Max</button>
+</div></div>
+<div class="chart-grid">
+<div class="chart" id="cGni"><div class="chart-head"><h3>GNI vs modified GNI (GNI*), &euro; billion</h3><div class="key" data-key></div></div><p class="src">Source: CSO, Modified Gross National Income at constant market prices (NA002). Annual; full history shown.</p></div>
+<div class="chart" id="cMdd"><div class="chart-head"><h3 id="mddTitle">Modified domestic demand, % change on a year earlier</h3><div class="key" data-key></div></div><p class="src" id="mddSrc">Source: CSO, Quarterly National Accounts (NAQ05), modified final domestic demand; change calculated.</p></div>
+<div class="chart" id="cUnemp"><div class="chart-head"><h3>Unemployment rate</h3><div class="key" data-key></div></div><p class="src">Source: CSO, Monthly Unemployment (MUM01), seasonally adjusted, ages 15&ndash;74.</p></div>
+<div class="chart" id="cPay"><div class="chart-head"><h3>Pay growth vs inflation, % a year</h3><div class="key" data-key></div></div><p class="src">Source: CSO, Earnings and Labour Costs (EHQ03), average weekly earnings, all sectors; Eurostat via ECB, HICP Ireland.</p></div>
+<div class="chart" id="cEmp"><div class="chart-head"><h3>Employee numbers, % change on a year earlier</h3><div class="key" data-key></div></div><p class="src">Source: CSO, Earnings and Labour Costs (EHQ03), employees in all sectors; change calculated.</p></div>
+<div class="chart" id="cYield"><div class="chart-head"><h3>Irish 10-year yield and spread over Germany</h3><div class="key" data-key></div></div><p class="src">Source: ECB long-term interest rate statistics (IRS), monthly averages; spread calculated.</p></div>
+</div>
+</section>
+
+<section class="wrap section">
+<div class="section-head"><div><p class="kicker">Reading the dashboard</p><h2>Why GDP misleads in Ireland</h2></div></div>
+<div class="grid3">
+<div class="card"><div class="n">GNI*</div><h3>Income that stays here</h3><p>The CSO builds GNI* by taking GNI and removing the profits of redomiciled companies and the depreciation of foreign-owned intellectual property and leased aircraft. It is the better guide to the size of the Irish economy, and the debt and deficit ratios in Irish budget documents use it.</p></div>
+<div class="card"><div class="n">MDD</div><h3>The domestic pulse</h3><p>Modified domestic demand adds up consumer spending, government spending and investment, excluding aircraft and intellectual property. It moves with what Irish households and firms actually do, so it tracks Irish bank and consumer earnings more closely than GDP.</p></div>
+<div class="card"><div class="n">Real pay</div><h3>Wages vs prices</h3><p>When pay grows faster than inflation, household spending power rises. That supports mortgage affordability (see <a href="/tools/irish-housing/">Irish housing</a>) and deposit growth at the banks.</p></div>
+</div>
+<p class="disclaimer">Student work, not investment advice. Data are published by the CSO, Eurostat and the ECB and refreshed on weekdays by an automated job; check the original source before relying on any figure. <span id="fails"></span> See <a href="/disclosures/">Disclosures</a>.</p>
+</section>
+</main>
+
+
+<footer>
+<div class="wrap">
+<div class="foot-top">
+<div>
+<div class="foot-name">Hammaad Mondal</div>
+<p style="margin-top:6px">MSc Finance, UCD Michael Smurfit Graduate Business School &middot; Dublin</p>
+</div>
+<div class="foot-links">
+<a href="mailto:hammaadmondal@gmail.com">hammaadmondal@gmail.com</a>
+<a href="https://www.linkedin.com/in/hammaadmondal">LinkedIn</a>
+<a href="/resume/">Resume</a>
+<a href="/disclosures/">Disclosures</a>
+</div>
+</div>
+<div class="foot-bottom">
+<p>Student work, not investment advice. Ratings and price targets are illustrative and date-stamped. See <a href="/disclosures/">Disclosures</a>.</p>
+<p>&copy; 2026 Hammaad Mondal</p>
+</div>
+</div>
+</footer>
+
+<script src="/tools/chart.js"></script>
+<script src="/tools/dash.js"></script>
+<script>
+(function () {
+  var C = Dash.C, P = Dash.pts, G = Dash.get;
+  var pct = function (v) { return v.toFixed(1) + "%"; };
+  function hicpQ(qDate) {  // average HICP inflation over the three months of a quarter
+    var s = G("series.ie_hicp"); if (!s) return null;
+    var d = new Date(Dash.ts(qDate)), vals = [];
+    s.obs.forEach(function (o) { var x = new Date(Dash.ts(o[0])); var m = (x.getUTCFullYear() - d.getUTCFullYear()) * 12 + x.getUTCMonth() - d.getUTCMonth(); if (m >= 0 && m < 3) vals.push(o[1]); });
+    return vals.length === 3 ? vals.reduce(function (a, b) { return a + b; }) / 3 : null;
+  }
+  Dash.load(function (D) {
+    var t = [];
+    var u = G("ie.unemp");
+    if (u) { var a = Dash.ago(u, 12); t.push({ label: "Unemployment rate", value: pct(u.latest[1]), sub: a ? Dash.pts1(u.latest[1] - a[1]) + " on a year" : "", when: Dash.when(u) }); }
+    var m = G("ie.mfdd");
+    if (m) {
+      var y = m.yoy; t.push({ label: "Modified domestic demand", value: Dash.sign(y.latest[1]) + pct(Math.abs(y.latest[1])), sub: "on a year" + (m.basis === "real" ? ", real" : ", nominal"), when: Dash.when(y) });
+      if (m.qoq) t.push({ label: "MDD, on previous quarter", value: Dash.sign(m.qoq.latest[1]) + pct(Math.abs(m.qoq.latest[1])), sub: "seasonally adjusted", when: Dash.when(m.qoq) });
+    }
+    var g = G("ie.gni.gnis_growth");
+    if (g) { var gs = G("ie.gni.gnis"); t.push({ label: "GNI* real growth", value: Dash.sign(g.latest[1]) + pct(Math.abs(g.latest[1])), sub: gs ? "level &euro;" + Math.round(gs.latest[1] / 1000) + "bn" : "", when: Dash.when(g) }); }
+    var e = G("ie.earnings.yoy");
+    if (e) {
+      t.push({ label: "Weekly earnings growth", value: Dash.sign(e.latest[1]) + pct(Math.abs(e.latest[1])), sub: "on a year", when: Dash.when(e) });
+      var h = hicpQ(e.latest[0]);
+      if (h != null) { var r = e.latest[1] - h; t.push({ label: "Real pay growth", value: Dash.sign(r) + pct(Math.abs(r)), sub: "earnings less HICP (" + pct(h) + ")", when: Dash.when(e) }); }
+    }
+    var em = G("ie.earnings.emp_yoy");
+    if (em) t.push({ label: "Employee numbers", value: Dash.sign(em.latest[1]) + pct(Math.abs(em.latest[1])), sub: "on a year", when: Dash.when(em) });
+    var hi = G("series.ie_hicp");
+    if (hi && t.length < 8) t.push({ label: "Inflation (HICP)", value: pct(hi.latest[1]), sub: "a year", when: Dash.when(Object.assign({ freq: "M" }, hi)) });
+    Dash.tiles("tiles", t.slice(0, 8));
+    if (m) {
+      document.getElementById("mddTitle").textContent = "Modified domestic demand, % change on a year earlier" + (m.basis === "real" ? " (real)" : " (current prices)");
+      document.getElementById("mddSrc").textContent = "Source: " + m.yoy.source + ".";
+    }
+  });
+
+  var bn = function (v) { return "€" + Math.round(v / 1000) + "bn"; };
+  Dash.plot("cGni", function () { return [
+    { name: "GNI", color: C.ink, points: P("ie.gni.gni") },
+    { name: "GNI*", color: C.green, points: P("ie.gni.gnis") }]; },
+    { yUnit: "", tipX: fmtYear, yTick: function (v) { return "€" + Math.round(v / 1000) + "bn"; }, yFmt: bn }, { fixed: true });
+  Dash.plot("cMdd", function () { return [{ name: "Modified domestic demand", color: C.green, points: P("ie.mfdd.yoy") }]; },
+    { bars: true, tipX: fmtQ, yFmt: function (v) { return Dash.sign(v) + Math.abs(v).toFixed(1) + "%"; } });
+  Dash.plot("cUnemp", function () { return [{ name: "Unemployment rate", color: C.green, points: P("ie.unemp") }]; });
+  Dash.plot("cPay", function () { return [
+    { name: "Weekly earnings", color: C.green, points: P("ie.earnings.yoy") },
+    { name: "HICP inflation", color: C.ink, dash: true, points: P("series.ie_hicp") }]; });
+  Dash.plot("cEmp", function () { return [{ name: "Employees", color: C.green, points: P("ie.earnings.emp_yoy") }]; },
+    { tipX: fmtQ, ref: [{ y: 0, label: "" }] });
+  Dash.plot("cYield", function () {
+    var de = {}; P("series.de_10y").forEach(function (p) { de[p[0]] = p[1]; });
+    return [
+      { name: "Ireland 10-year", color: C.green, points: P("series.ie_10y") },
+      { name: "Spread over Germany", color: C.amber, points: P("series.ie_10y").filter(function (p) { return de[p[0]] != null; }).map(function (p) { return [p[0], +(p[1] - de[p[0]]).toFixed(3)]; }) }]; },
+    { yFmt: function (v) { return v.toFixed(2) + "%"; } });
+})();
+</script>
+</body>
+</html>

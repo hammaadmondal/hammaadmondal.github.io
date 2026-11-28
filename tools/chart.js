@@ -40,6 +40,8 @@
     return span > 2.5 * 3.156e10 ? String(d.getUTCFullYear()) : MON[d.getUTCMonth()] + " " + String(d.getUTCFullYear()).slice(2);
   }
   window.fmtDay = function (x) { var d = new Date(x); return d.getUTCDate() + " " + MON[d.getUTCMonth()] + " " + d.getUTCFullYear(); };
+  window.fmtQ = function (x) { var d = new Date(x); return "Q" + (Math.floor(d.getUTCMonth() / 3) + 1) + " " + d.getUTCFullYear(); };
+  window.fmtYear = function (x) { return String(new Date(x).getUTCFullYear()); };
   window.fmtMonth = function (x) { var d = new Date(x); return MON[d.getUTCMonth()] + " " + d.getUTCFullYear(); };
 
   window.lineChart = function (el, o) {
@@ -56,10 +58,10 @@
       var x0 = Math.min.apply(null, xs), x1 = Math.max.apply(null, xs);
       if (o.xMin != null) x0 = o.xMin; if (o.xMax != null) x1 = o.xMax;
       if (x1 === x0) x1 = x0 + 1;
-      var y0 = Math.min.apply(null, ys), y1 = Math.max.apply(null, ys), pad = (y1 - y0) * 0.08 || 0.5;
-      y0 -= pad; y1 += pad;
+      var y0 = Math.min.apply(null, ys), y1 = Math.max.apply(null, ys), pad = (y1 - y0) * 0.08 || 0.5, floor0 = y0 >= 0 && (o.bars || o.floor0);
+      y0 -= pad; y1 += pad; if (floor0) y0 = 0;
       var st = niceStep(y1 - y0, H < 260 ? 4 : 5);
-      y0 = Math.floor(y0 / st) * st; y1 = Math.ceil(y1 / st) * st;
+      y0 = floor0 ? 0 : Math.floor(y0 / st) * st; y1 = Math.ceil(y1 / st) * st;
       var bw = 0;
       if (o.bars) { var n = o.series[0].points.length; bw = Math.min(46, (W - m.l - m.r) / n * 0.62); m.l += bw / 2 + 4; m.r += bw / 2 + 4; }
       var X = function (x) { return m.l + (x - x0) / (x1 - x0) * (W - m.l - m.r); };

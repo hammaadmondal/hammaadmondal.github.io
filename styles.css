@@ -351,7 +351,7 @@ footer p{margin:0;max-width:46rem}
 }
 
 /* ---------- tools ---------- */
-.tool-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.tool-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px}
 .tool-card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--rule);border-top:2px solid var(--accent);padding:26px;box-shadow:var(--shadow);transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
 .tool-card:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(21,23,27,.05),0 16px 36px rgba(21,23,27,.09)}
 .tool-card h3{font-size:1.4rem}
