@@ -1,0 +1,45 @@
+# Refreshes tools/macro/data.json for the macro dashboard.
+# Runs every weekday morning, whenever the fetch script changes, and on demand
+# (GitHub > Actions > "Refresh macro data" > Run workflow).
+name: Refresh macro data
+
+on:
+  schedule:
+    - cron: "23 7 * * 1-5"   # 07:23 UTC, Mon-Fri (after ECB publishes the previous day's curve)
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/fetch_macro.py"
+      - ".github/workflows/macro-data.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: macro-data
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch public macro data (ECB, FRED)
+        run: python scripts/fetch_macro.py
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tools/macro/data.json
+          if git diff --cached --quiet; then
+            echo "No change in data."
+          else
+            git commit -m "Macro data refresh $(date -u +%Y-%m-%d)"
+            git pull --rebase origin main
+            git push
+          fi
