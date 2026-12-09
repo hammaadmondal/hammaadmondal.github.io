@@ -316,6 +316,7 @@ function drawVal(el){
 const a=document.getElementById('c-move'),b=document.getElementById('c-priced'),c=document.getElementById('c-val');
 const ro=new ResizeObserver(()=>{drawMove(a);drawPriced(b);drawVal(c)});
 [a,b,c].forEach(e=>ro.observe(e));
+const all=()=>{drawMove(a);drawPriced(b);drawVal(c)};all();addEventListener('load',all);
 }
 </script>
 </body>

@@ -6,12 +6,12 @@ window.REPORTS = [
   {
     url: "/reports/post-quantum/",
     title: "The quantum scare is real. The rally paid for six times the market",
-    company: "Cybersecurity sector", ticker: "PANW, FTNT, CHKP, CRWD, NET", exchange: "Nasdaq / NYSE", sector: "Cybersecurity",
+    company: "Post-quantum theme", ticker: "8 US stocks", exchange: "Nasdaq / NYSE", sector: "Cybersecurity",
     type: "Thematic", date: "2026-12-09",
     img: "/reports/img/pq_priced.png", imgAlt: "Extra annual revenue the cyber rally needs by 2030 against the size of the post-quantum market",
     summary: "Eight security stocks added $127bn after the NSA's post-quantum warning. That needs about $23bn more revenue a year by 2030, six times the whole post-quantum market. The real money is a firewall refresh: Fortinet and Check Point are the most direct exposure.",
     view: "Selective",
-    stats: [["Value added", "+$127bn", "up"], ["Revenue needed", "~$23bn/yr"], ["PQC market 2031", "$3.8bn"]],
+    stats: [["Value added", "$127bn", "up"], ["Needs a year", "$23bn"], ["PQC market", "$3.8bn"]],
     pdf: null, model: null
   },
   {

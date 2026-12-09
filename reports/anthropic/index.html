@@ -324,6 +324,7 @@ function drawComp(el){
 const dEl=document.getElementById('c-day'),cEl=document.getElementById('c-comp');
 const ro=new ResizeObserver(()=>{drawDay(dEl);drawComp(cEl)});
 ro.observe(dEl);ro.observe(cEl);
+const all=()=>{drawDay(dEl);drawComp(cEl)};all();addEventListener('load',all);
 }
 
 </script>
