@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stock research workbench | Hammaad Mondal</title>
+<meta name="description" content="A stock research workbench by Hammaad Mondal: one-page company profiles built automatically from SEC filings and public market data, with financials, ratios, peers, price charts and a valuation range.">
+<meta name="theme-color" content="#15171b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2315171b'/%3E%3Crect x='6' y='20' width='5' height='6' fill='%238fc4b2'/%3E%3Crect x='13' y='14' width='5' height='12' fill='%238fc4b2'/%3E%3Crect x='20' y='7' width='5' height='19' fill='%238fc4b2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>MSc Finance student, UCD Michael Smurfit Graduate Business School</b><span class="tb-x"> &middot; CFA Level I candidate &middot; Dublin</span></span><a href="mailto:hammaadmondal@gmail.com">hammaadmondal@gmail.com</a></div></div>
+<header class="masthead">
+<div class="wrap">
+<a class="brand" href="/"><span class="mark">HM</span>Hammaad Mondal<small>UCD Smurfit &middot; MSc Finance</small></a>
+<nav class="nav" aria-label="Main">
+<a href="/">Home</a>
+<a href="/reports/">Research</a>
+<a href="/tools/">Tools</a>
+<a href="/apps/" aria-current="page">Apps</a>
+<a href="/about/">About</a>
+<a href="/resume/">Resume</a>
+<a href="/disclosures/">Disclosures</a>
+</nav>
+</div>
+</header>
+
+<main>
+<section class="band">
+<div class="wrap hero compact">
+<p class="kicker"><a href="/apps/" style="color:inherit;text-decoration:none">Apps</a> &middot; Stock workbench</p>
+<h1>Stock research workbench</h1>
+<p class="lede wb-lede">Pick a company and get a one-page profile built automatically from its SEC filings and public market data: five years of financials, ratios, a peer table, price charts and a multiples-based valuation range. Every number names its source and date. It is the first hour of an initiation, done in a second, so the real work can start on the questions it raises.</p>
+<form class="wb-search" id="search" role="search" autocomplete="off">
+<label for="q" class="sr">Ticker or company name</label>
+<input id="q" list="tickers" placeholder="Ticker or name, e.g. RYA, ASML, Medtronic" spellcheck="false">
+<datalist id="tickers"></datalist>
+<button class="btn primary" type="submit">Build profile</button>
+</form>
+<p class="status" id="status" style="margin-top:14px;color:var(--on-dark-2)">Loading data&hellip;</p>
+</div>
+</section>
+
+<section class="wrap section" style="padding-top:28px">
+<details class="uni-box" id="uniBox"><summary>Companies in the workbench, by peer group</summary><div class="uni" id="uni"></div></details>
+<div id="notfound" class="panel" hidden></div>
+</section>
+
+<div id="profile" hidden>
+<section class="wrap section" style="padding-top:36px">
+<div class="wb-head">
+<div><p class="kicker">Company profile</p><h2 id="pName"></h2><p class="muted" id="pMeta"></p></div>
+<div class="btns" id="pLinks" style="margin-top:0"></div>
+</div>
+<div class="tiles" id="tiles"></div>
+<p class="src-line" id="tilesSrc"></p>
+</section>
+
+<section class="wrap section">
+<div class="section-head"><div><p class="kicker">Market</p><h2>Share price</h2></div>
+<div class="range" role="group" aria-label="Time range" id="range">
+<button type="button" data-y="1" aria-pressed="true">1Y</button><button type="button" data-y="3">3Y</button><button type="button" data-y="5">5Y</button>
+</div></div>
+<div class="chart-grid">
+<div class="chart" id="cPx"><div class="chart-head"><h3>Share price</h3><div class="key" data-key></div></div><p class="src" id="pxSrc"></p></div>
+<div class="chart" id="cRel"><div class="chart-head"><h3>Against peers, last 12 months (rebased to 100)</h3><div class="key" data-key></div></div><p class="src">Source: Yahoo Finance weekly closes, each in its own trading currency, rebased to 100 at the first close in the window. Price only, not adjusted for dividends.</p></div>
+</div>
+</section>
+
+<section class="wrap section">
+<div class="section-head"><div><p class="kicker">Financials</p><h2>Key financials, last five reported years</h2></div><p>Millions of reporting currency, as filed.</p></div>
+<div class="table-wrap"><table class="fin" id="tFin"></table></div>
+<p class="src-line" id="finSrc"></p>
+</section>
+
+<section class="wrap section">
+<div class="section-head"><div><p class="kicker">Quality</p><h2>Ratios</h2></div><p>Calculated from the table above. Return on equity uses average equity.</p></div>
+<div class="table-wrap"><table class="fin" id="tRat"></table></div>
+</section>
+
+<section class="wrap section">
+<div class="section-head"><div><p class="kicker">Relative value</p><h2>Peers</h2></div><p>Trailing multiples on the last reported fiscal year.</p></div>
+<div class="table-wrap"><table class="fin peers stack" id="tPeers"></table></div>
+<p class="src-line" id="peerSrc"></p>
+</section>
+
+<section class="wrap section">
+<div class="section-head"><div><p class="kicker">Valuation</p><h2>What peer multiples imply per share</h2></div></div>
+<div class="grid-ff">
+<div class="chart" id="cFF"><div class="chart-head"><h3>Valuation range per share</h3><div class="key"><span><i style="background:#c9ccd1"></i>Trading range</span><span><i style="background:#9fc7b9"></i>Peer 25th&ndash;75th percentile</span><span><i style="background:#174a3f;width:3px;height:12px"></i>Peer median</span><span><i class="dash" style="color:#15171b"></i>Current price</span></div></div><p class="src" id="ffSrc"></p></div>
+<div class="formula">
+<p id="ffNote"></p>
+<ul id="ffList"></ul>
+<p class="small muted" style="margin-bottom:4px">How a multiple becomes a price, in words: take the peers' multiple, apply it to this company's earnings or sales to get an enterprise value, take off net debt to get equity value, and divide by the number of shares.</p>
+<math display="block" class="eq"><mrow><msub><mi>P</mi><mtext>implied</mtext></msub><mo>=</mo><mfrac><mrow><msub><mi>m</mi><mtext>peer</mtext></msub><mo>&#215;</mo><msub><mtext>EBITDA</mtext><mi>t</mi></msub><mo>&#8722;</mo><msub><mtext>Net debt</mtext><mi>t</mi></msub></mrow><mtext>Shares outstanding</mtext></mfrac></mrow></math>
+<p class="small muted" style="margin:8px 0 4px">For P/E the net debt step drops out, because earnings already belong to shareholders:</p>
+<math display="block" class="eq"><mrow><msub><mi>P</mi><mtext>implied</mtext></msub><mo>=</mo><msub><mrow><mo>(</mo><mi>P</mi><mo>/</mo><mi>E</mi><mo>)</mo></mrow><mtext>peer</mtext></msub><mo>&#215;</mo><msub><mtext>EPS</mtext><mi>t</mi></msub></mrow></math>
+</div>
+</div>
+</section>
+</div>
+
+<section class="wrap section">
+<div class="section-head"><div><p class="kicker">Method</p><h2>How the workbench is built, and its limits</h2></div></div>
+<div class="grid3">
+<div class="card"><div class="n">Data</div><h3>Filings, not a vendor feed</h3><p>Annual figures come straight from the XBRL tags in each company&rsquo;s 10-K or 20-F via SEC EDGAR. Prices are weekly closes from Yahoo Finance; FX is the ECB reference rate. A scheduled job rebuilds the file every weekday.</p></div>
+<div class="card"><div class="n">Coverage</div><h3>SEC filers only, for now</h3><p>No free source gives a browser clean financials for any listed company, so the workbench covers companies that file XBRL with the SEC: US companies, Irish-domiciled groups such as CRH, Medtronic and Accenture, and European 20-F filers such as Ryanair, ASML and SAP. Euronext-only names like AIB are not included.</p></div>
+<div class="card"><div class="n">Caveats</div><h3>Trailing and mechanical</h3><p>Multiples use the last reported year, not forecasts. EBITDA is operating profit plus D&amp;A, so one-offs are not stripped out, and leases are excluded from debt where companies tag them separately. Treat it as a starting screen; the research notes are where the judgement is.</p></div>
+</div>
+<p class="disclaimer"><b>Student work, not investment advice.</b> The profiles are generated automatically from public data and have not been checked line by line; valuation ranges are mechanical and are not ratings or price targets. Check the original filing before relying on any figure. <span id="fails"></span> See <a href="/disclosures/">Disclosures</a>.</p>
+</section>
+</main>
+
+<footer>
+<div class="wrap">
+<div class="foot-top">
+<div>
+<div class="foot-name">Hammaad Mondal</div>
+<p style="margin-top:6px">MSc Finance, UCD Michael Smurfit Graduate Business School &middot; Dublin</p>
+</div>
+<div class="foot-links">
+<a href="mailto:hammaadmondal@gmail.com">hammaadmondal@gmail.com</a>
+<a href="https://www.linkedin.com/in/hammaadmondal">LinkedIn</a>
+<a href="/resume/">Resume</a>
+<a href="/disclosures/">Disclosures</a>
+</div>
+</div>
+<div class="foot-bottom">
+<p>Student work, not investment advice. Ratings and price targets are illustrative and date-stamped. See <a href="/disclosures/">Disclosures</a>.</p>
+<p>&copy; 2026 Hammaad Mondal</p>
+</div>
+</div>
+</footer>
+<script src="/tools/chart.js"></script>
+<script src="/reports/data.js"></script>
+<script src="/apps/workbench/workbench.js"></script>
+</body>
+</html>

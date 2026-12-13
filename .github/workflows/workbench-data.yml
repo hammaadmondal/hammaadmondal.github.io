@@ -1,0 +1,48 @@
+# Refreshes apps/workbench/data.json for the stock research workbench.
+# Runs every weekday evening (after European and US closes are both in the
+# previous day's data), whenever the fetch script changes, and on demand
+# (GitHub > Actions > "Refresh workbench data" > Run workflow).
+name: Refresh workbench data
+
+on:
+  schedule:
+    - cron: "41 6 * * 2-6"   # 06:41 UTC, Tue-Sat: picks up the previous trading day
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/fetch_workbench.py"
+      - ".github/workflows/workbench-data.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: site-data
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch public company data (SEC EDGAR, Yahoo Finance, ECB)
+        env:
+          SEC_USER_AGENT: ${{ vars.SEC_USER_AGENT }}
+        run: python scripts/fetch_workbench.py
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add apps/workbench/data.json
+          if git diff --cached --quiet; then
+            echo "No change in data."
+          else
+            git commit -m "Workbench data refresh $(date -u +%Y-%m-%d)"
+            git pull --rebase origin main
+            git push
+          fi
