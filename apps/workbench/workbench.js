@@ -32,6 +32,8 @@
   var mn = function (v) { return v == null || !isFinite(v) ? "n/a" : (v < 0 ? "(" + NF0.format(-v / 1e6) + ")" : NF0.format(v / 1e6)); };
   var pct = function (v, d) { return v == null || !isFinite(v) ? "n/a" : (v < 0 ? "−" : "") + nf(d == null ? 1 : d).format(Math.abs(v * 100)) + "%"; };
   var mult = function (v) { return v == null || !isFinite(v) ? "n/a" : NF1.format(v) + "x"; };
+  var lev = function (v) { return v == null || !isFinite(v) ? "n/a" : v < 0 ? "Net cash" : NF1.format(v) + "x"; };
+  var nm = function (c) { return (c.quote && c.quote.name) || c.name; };
   var sgn = function (v) { return v == null || !isFinite(v) ? "" : v > 0 ? "up" : v < 0 ? "down" : ""; };
 
   /* ---------- FX ---------- */
@@ -53,7 +55,7 @@
       var o = Object.assign({}, y);
       o.ebitda = y.ebit != null && y.da != null ? y.ebit + y.da : null;
       o.fcf = y.cfo != null && y.capex != null ? y.cfo - Math.abs(y.capex) : null;
-      o.net_debt = y.debt_total != null || y.cash != null ? (y.debt_total || 0) - (y.cash || 0) : null;
+      o.net_debt = y.debt_total != null && y.cash != null ? y.debt_total - y.cash : null;
       return o;
     });
     for (var i = 0; i < ys.length; i++) {
@@ -115,7 +117,7 @@
     cur = tk;
     $("notfound").hidden = true; $("profile").hidden = false;
     $("q").value = tk;
-    document.title = c.name + " (" + tk + ") | Stock workbench | Hammaad Mondal";
+    document.title = nm(c) + " (" + tk + ") | Stock workbench | Hammaad Mondal";
     var peers = Object.keys(D.companies).filter(function (k) { return k !== tk && D.companies[k].group === c.group; }).map(function (k) { return metrics(D.companies[k]); }).filter(Boolean);
     head(m); tiles(m); financials(m); ratios(m); peerTable(m, peers); valuation(m, peers); priceCharts(m, peers);
     document.querySelectorAll(".uni a").forEach(function (a) { a.setAttribute("aria-current", a.dataset.t === tk ? "true" : "false"); });
@@ -130,7 +132,7 @@
   function head(m) {
     var c = m.c, q = c.quote;
     var rep = (window.REPORTS || []).filter(function (r) { return r.ticker === c.ticker; })[0];
-    $("pName").textContent = c.name;
+    $("pName").textContent = nm(c);
     $("pMeta").innerHTML = [esc(c.ticker), esc(q.exchangeName || c.exchange), esc(c.group), c.sic ? esc(c.sic) : null, "Reports in " + esc(c.currency) + " (" + (c.taxonomy === "ifrs-full" ? "IFRS" : "US GAAP") + ")"].filter(Boolean).join(" &middot; ");
     $("pLinks").innerHTML = (rep ? '<a class="btn primary" href="' + rep.url + '">Read my ' + esc(rep.type.toLowerCase()) + "</a>" : "") +
       '<a class="btn" href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=' + c.cik + '" rel="noopener">SEC filings</a>';
@@ -146,7 +148,7 @@
       ["P/E", mult(m.pe), "Price ÷ diluted EPS, " + fyLabel(m.L.end), "Trailing, last reported fiscal year"],
       ["EV/EBITDA", mult(m.ev_ebitda), "EBITDA = operating profit + D&A", "Trailing, last reported fiscal year"],
       ["FCF yield", pct(m.fcf_yield), "(Operating cash flow − capex) ÷ market cap", "Trailing, last reported fiscal year"],
-      ["52-week range", money(q.currency === "GBp" ? q.low52 / 100 : q.low52, T) + " – " + money(q.currency === "GBp" ? q.high52 / 100 : q.high52, T), "Low to high", "Yahoo Finance, to " + day(q.asOf)]
+      ["52-week range", '<span class="v-sm">' + money(q.currency === "GBp" ? q.low52 / 100 : q.low52, T) + " – " + money(q.currency === "GBp" ? q.high52 / 100 : q.high52, T) + "</span>", "Low to high", "Yahoo Finance, to " + day(q.asOf)]
     ];
     $("tiles").innerHTML = t.map(function (x) {
       return '<div class="tile"><span class="l">' + x[0] + '</span><div class="v">' + x[1] + '</div><div class="d">' + x[2] + '</div><div class="when">' + x[3] + "</div></div>";
@@ -199,7 +201,7 @@
       { label: "EBIT margin", f: function (y) { return pct(y.ebit_m); } },
       { label: "Net margin", f: function (y) { return pct(y.net_m); } },
       { label: "Return on equity", f: function (y) { return pct(y.roe); } },
-      { label: "Net debt ÷ EBITDA", f: function (y) { return mult(y.nd_ebitda); } },
+      { label: "Net debt ÷ EBITDA", f: function (y) { return lev(y.nd_ebitda); } },
       { label: "FCF ÷ net income", f: function (y) { return mult(y.fcf_conv); } },
       { label: "Capex ÷ revenue", f: function (y) { return pct(y.capex_s); } },
       { label: "Dividend payout", f: function (y) { return pct(y.payout, 0); } }
@@ -215,12 +217,12 @@
       ["EV/Sales", function (x) { return x.ev_sales; }, mult],
       ["EBITDA margin", function (x) { return x.L.ebitda_m; }, pct],
       ["Revenue growth", function (x) { return x.L.growth; }, pct],
-      ["Net debt ÷ EBITDA", function (x) { return x.L.nd_ebitda; }, mult],
+      ["Net debt ÷ EBITDA", function (x) { return x.L.nd_ebitda; }, lev],
       ["1-year return", function (x) { return x.ret1y; }, pct]
     ];
     var h = "<thead><tr><th>Company</th><th>Last FY</th>" + cols.map(function (c) { return '<th class="num">' + c[0] + "</th>"; }).join("") + "</tr></thead><tbody>";
     h += all.map(function (x, i) {
-      return "<tr" + (i === 0 ? ' class="self"' : "") + '><td data-label="Company" class="first"><a href="#' + encodeURIComponent(x.c.ticker) + '" class="tick">' + esc(x.c.ticker) + '</a> <span class="muted small">' + esc(x.c.name) + "</span></td><td data-label=\"Last FY\">" + fyLabel(x.L.end) + "</td>" +
+      return "<tr" + (i === 0 ? ' class="self"' : "") + '><td data-label="Company" class="first"><a href="#' + encodeURIComponent(x.c.ticker) + '" class="tick">' + esc(x.c.ticker) + '</a> <span class="muted small">' + esc(nm(x.c)) + "</span></td><td data-label=\"Last FY\">" + fyLabel(x.L.end) + "</td>" +
         cols.map(function (c) { return '<td class="num" data-label="' + c[0] + '">' + c[2](c[1](x)) + "</td>"; }).join("") + "</tr>";
     }).join("");
     h += '<tr class="median"><td class="first" data-label="">Peer median (excl. ' + esc(m.c.ticker) + ")</td><td data-label=\"\"></td>" + cols.map(function (c) {
@@ -322,9 +324,9 @@
     var groups = {};
     Object.keys(D.companies).forEach(function (k) { var c = D.companies[k]; (groups[c.group] = groups[c.group] || []).push(c); });
     $("uni").innerHTML = Object.keys(groups).sort().map(function (g) {
-      return '<div class="uni-g"><p class="l">' + esc(g) + '</p><p>' + groups[g].map(function (c) { return '<a href="#' + encodeURIComponent(c.ticker) + '" data-t="' + esc(c.ticker) + '" title="' + esc(c.name) + '">' + esc(c.ticker) + "</a>"; }).join("") + "</p></div>";
+      return '<div class="uni-g"><p class="l">' + esc(g) + '</p><p>' + groups[g].map(function (c) { return '<a href="#' + encodeURIComponent(c.ticker) + '" data-t="' + esc(c.ticker) + '" title="' + esc(nm(c)) + '">' + esc(c.ticker) + "</a>"; }).join("") + "</p></div>";
     }).join("");
-    $("tickers").innerHTML = Object.keys(D.companies).sort().map(function (k) { return '<option value="' + esc(k) + '">' + esc(D.companies[k].name) + "</option>"; }).join("");
+    $("tickers").innerHTML = Object.keys(D.companies).sort().map(function (k) { return '<option value="' + esc(k) + '">' + esc(nm(D.companies[k])) + "</option>"; }).join("");
   }
   function resolve(s) {
     s = (s || "").trim(); if (!s) return null;
@@ -332,7 +334,7 @@
     if (D.companies[up]) return up;
     var hit = Object.keys(D.companies).filter(function (k) {
       var c = D.companies[k];
-      return (c.secTicker || "").toUpperCase() === up || (c.quote && (c.quote.symbol || "").toUpperCase() === up) || (c.name || "").toUpperCase().indexOf(up) >= 0;
+      return (c.secTicker || "").toUpperCase() === up || (c.quote && (c.quote.symbol || "").toUpperCase() === up) || (c.name || "").toUpperCase().indexOf(up) >= 0 || (nm(c) || "").toUpperCase().indexOf(up) >= 0;
     });
     return hit[0] || up;
   }
@@ -349,6 +351,7 @@
     st.textContent = Object.keys(D.companies).length + " companies. Data rebuilt " + fmtDay(u.getTime()) + ", " + String(u.getUTCHours()).padStart(2, "0") + ":" + String(u.getUTCMinutes()).padStart(2, "0") + " UTC.";
     if (D.errors && D.errors.length) $("fails").textContent = "At the last rebuild " + D.errors.length + " item(s) could not be refreshed and show their previous values.";
     universe(); fromHash();
+    if (window.matchMedia("(min-width: 761px)").matches) $("uniBox").open = true;
   });
   window.addEventListener("hashchange", function () { if (D) fromHash(); });
   $("search").addEventListener("submit", function (e) { e.preventDefault(); var t = resolve($("q").value); if (t) { if (location.hash === "#" + t) render(t); else location.hash = t; } });

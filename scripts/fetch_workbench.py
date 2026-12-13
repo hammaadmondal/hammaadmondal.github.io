@@ -348,6 +348,7 @@ def prices(sym):
            for t, c in zip(r["timestamp"], closes) if c is not None]
     return {
         "symbol": sym,
+        "name": meta.get("longName") or meta.get("shortName"),
         "currency": meta.get("currency"),
         "price": meta.get("regularMarketPrice"),
         "asOf": dt.datetime.fromtimestamp(meta.get("regularMarketTime", r["timestamp"][-1]), dt.timezone.utc).strftime("%Y-%m-%d"),

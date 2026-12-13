@@ -549,3 +549,6 @@ table.peers thead th{white-space:normal;vertical-align:bottom;line-height:1.35}
 @media (max-width:760px){.hero.intro{padding-top:40px;padding-bottom:72px}}
 .feat-sum{font-size:.88rem;margin:8px 0 0;color:var(--body);line-height:1.5}
 @media (max-width:760px){.intro .lede{display:none}}
+.tile .v .v-sm{font-size:1.2rem;white-space:nowrap}
+.src-line code{word-break:break-all}
+@media (max-width:760px){.wb-lede{display:none}}
