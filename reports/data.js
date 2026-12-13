@@ -1,7 +1,8 @@
 /* Everything published, in one place. The home-page slider and the Research page are both built from this list.
    To publish a new report: add one entry (any order; pages sort by date, newest first).
    type: "Initiation", "IPO view", "Results note", "Thematic", "Markets note", "Macro note"...  view: rating or view word.
-   stats: up to three [label, value] pairs shown on the cards; mark a positive figure with "up". */
+   stats: up to three [label, value] pairs shown on the cards; mark a positive figure with "up".
+   featured: true on one report puts it in the Research door on the home page (else the newest initiation). */
 window.REPORTS = [
   {
     url: "/reports/post-quantum/",
@@ -29,7 +30,7 @@ window.REPORTS = [
     url: "/reports/ryanair/",
     title: "Paying for a fuel trough that will not last",
     company: "Ryanair Holdings", ticker: "RYA", exchange: "Euronext Dublin", sector: "Airlines",
-    type: "Initiation", date: "2026-11-17",
+    type: "Initiation", date: "2026-11-17", featured: true,
     img: "/reports/img/rya_ff.png", imgAlt: "Ryanair valuation football field against the share price and target",
     summary: "At €25.24 the market implies a long-run operating margin of about 6%. The FY28 fuel squeeze looks like a hedging-timing effect that fares largely absorb.",
     view: "Overweight",
