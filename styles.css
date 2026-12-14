@@ -568,3 +568,15 @@ table.peers thead th{white-space:normal;vertical-align:bottom;line-height:1.35}
 .flag{color:#9b2c2c;font-weight:600}
 .flag::after{content:" \25B2";font-size:.7em;vertical-align:.15em}
 @media (max-width:900px){.eq-explain{grid-template-columns:1fr}.eq-explain>#eqNote{grid-row:auto}}
+
+/* comps screener */
+.scr-ctrl{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.scr-ctrl .l{font-size:.66rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.scr-sel{width:auto;min-width:240px;text-align:left;color:var(--head);background:#fff}
+.scr-ctrl .btn{margin-left:auto}
+table.scr th button{all:unset;cursor:pointer;display:inline-block}
+table.scr th button:hover{color:var(--accent)}
+table.scr th button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+table.scr td.out{background:#fbeceb;color:#8a2424;font-weight:600}
+.scr-out{align-items:start}
+@media (max-width:760px){.scr-ctrl .btn{margin-left:0}.scr-sel{min-width:0;flex:1}}

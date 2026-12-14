@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comps screener | Hammaad Mondal</title>
+<meta name="description" content="Trailing valuation multiples, margins, leverage and earnings quality across 54 listed companies, with peer-group medians and outliers flagged. Built from SEC filings and public prices.">
+<meta name="theme-color" content="#0c1a2e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c1a2e'/%3E%3Crect x='6' y='20' width='5' height='6' fill='%239fbdf3'/%3E%3Crect x='13' y='14' width='5' height='12' fill='%239fbdf3'/%3E%3Crect x='20' y='7' width='5' height='19' fill='%239fbdf3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>MSc Finance student, UCD Michael Smurfit Graduate Business School</b><span class="tb-x"> &middot; CFA Level I candidate &middot; Dublin</span></span><a href="mailto:hammaadmondal@gmail.com">hammaadmondal@gmail.com</a></div></div>
+<header class="masthead">
+<div class="wrap">
+<a class="brand" href="/"><img class="portrait" src="/assets/img/headshot-96.jpg" alt="Hammaad Mondal" width="34" height="34">Hammaad Mondal<small>UCD Smurfit &middot; MSc Finance</small></a>
+<nav class="nav" aria-label="Main">
+<a href="/">Home</a>
+<a href="/reports/">Research</a>
+<a href="/tools/">Tools</a>
+<a href="/apps/" aria-current="page">Apps</a>
+<a href="/about/">About</a>
+<a href="/resume/">Resume</a>
+<a href="/disclosures/">Disclosures</a>
+</nav>
+</div>
+</header>
+
+<main>
+<section class="band">
+<div class="wrap hero compact">
+<p class="kicker"><a href="/apps/" style="color:inherit;text-decoration:none">Apps</a> &middot; Comps screener</p>
+<h1>Comps screener</h1>
+<p class="lede">Every company in the workbench on one table: valuation, profitability, balance sheet and earnings quality, with the peer-group median under each column and outliers flagged. Pick a group, sort any column, click a ticker for the full profile.</p>
+<p class="status" id="status" style="margin-top:14px;color:var(--on-dark-2)">Loading data&hellip;</p>
+</div>
+</section>
+
+<section class="wrap section" style="padding-top:32px">
+<div class="scr-ctrl">
+<label for="grp" class="l">Peer group</label>
+<select id="grp" class="sel scr-sel"></select>
+<span class="scr-count muted small" id="count"></span>
+<button class="btn" type="button" id="csv">Download CSV</button>
+</div>
+<div class="table-wrap scr-wrap"><table class="fin peers scr" id="tScr"></table></div>
+<p class="src-line" id="scrSrc"></p>
+</section>
+
+<section class="wrap section">
+<div class="section-head"><div><p class="kicker">Outliers</p><h2>What stands out in this view</h2></div><p>Flags are prompts to investigate, not conclusions.</p></div>
+<div class="grid-ff scr-out">
+<div class="formula"><ul id="outList"></ul></div>
+<div class="formula">
+<p class="small muted" style="margin:14px 0 6px">How a value is flagged, in words: line up the peer group, find the middle half (from the 25th to the 75th percentile), and flag anything more than one and a half times that spread above or below it. This is Tukey&rsquo;s rule.</p>
+<math display="block" class="eq"><mrow><mi>x</mi><mo>&lt;</mo><msub><mi>Q</mi><mn>1</mn></msub><mo>&#8722;</mo><mn>1.5</mn><mo>&#215;</mo><mtext>IQR</mtext><mspace width="1em"/><mtext>or</mtext><mspace width="1em"/><mi>x</mi><mo>&gt;</mo><msub><mi>Q</mi><mn>3</mn></msub><mo>+</mo><mn>1.5</mn><mo>&#215;</mo><mtext>IQR</mtext></mrow></math>
+<p class="small muted" style="margin:10px 0 0">Most groups here have three to five companies, so the rule is loose: one company can move the quartiles a lot. A flag means &ldquo;explain this before using the multiple&rdquo;. Common reasons a multiple is out of line: depressed or one-off earnings, a different business mix, net cash or heavy leases, or a market pricing in growth the trailing numbers do not show.</p>
+</div>
+</div>
+<p class="disclaimer"><b>Student work, not investment advice.</b> Figures are generated automatically from public filings and prices and have not been checked line by line. Multiples are trailing (last reported fiscal year), not forecasts. See <a href="/disclosures/">Disclosures</a>.</p>
+</section>
+</main>
+
+<footer>
+<div class="wrap">
+<div class="foot-top">
+<div>
+<div class="foot-name">Hammaad Mondal</div>
+<p style="margin-top:6px">MSc Finance, UCD Michael Smurfit Graduate Business School &middot; Dublin</p>
+</div>
+<div class="foot-links">
+<a href="mailto:hammaadmondal@gmail.com">hammaadmondal@gmail.com</a>
+<a href="https://www.linkedin.com/in/hammaadmondal">LinkedIn</a>
+<a href="/resume/">Resume</a>
+<a href="/disclosures/">Disclosures</a>
+</div>
+</div>
+<div class="foot-bottom">
+<p>Student work, not investment advice. Ratings and price targets are illustrative and date-stamped. See <a href="/disclosures/">Disclosures</a>.</p>
+<p>&copy; 2026 Hammaad Mondal</p>
+</div>
+</div>
+</footer>
+<script src="/apps/workbench/core.js"></script>
+<script src="/apps/screener/screener.js"></script>
+</body>
+</html>
