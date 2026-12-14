@@ -616,3 +616,5 @@ table.scr td.out{background:#fbeceb;color:#8a2424;font-weight:600}
 .grid2>*,.grid3>*,.grid-ff>*{min-width:0}
 .formula{overflow-x:auto}
 math.eq{max-width:100%;overflow-x:auto}
+td.up{color:var(--accent-ink);font-weight:600}
+td.down{color:#9b2c2c;font-weight:600}
