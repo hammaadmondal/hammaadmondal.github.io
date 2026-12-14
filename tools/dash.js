@@ -3,7 +3,7 @@
 (function () {
   var LOCAL = "/tools/macro/data.json";
   var RAW = "https://raw.githubusercontent.com/hammaadmondal/hammaadmondal.github.io/main/tools/macro/data.json";
-  var C = { green: "#1e5c4e", ink: "#15171b", blue: "#3b6ea5", amber: "#b5731c", grey: "#9a9fa7", soft: "#9fc7b9" };
+  var C = { green: "#1f4fb4", ink: "#0c1a2e", blue: "#6e7f99", amber: "#b5731c", grey: "#8f99a8", soft: "#a9c1ec" };
   var ts = function (d) { return Date.parse(d + "T00:00:00Z"); };
   var D = null, years = 10, draws = [];
 

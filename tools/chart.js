@@ -69,10 +69,10 @@
       var yFmt = o.yFmt || function (v) { return v.toFixed(2) + "%"; };
       var svg = mk("svg", { viewBox: "0 0 " + W + " " + H, role: "img", "aria-label": o.label || "chart" }, null);
       el.insertBefore(svg, el.querySelector(".src"));
-      var g = mk("g", { "font-size": "11", fill: "#686d74", "font-family": "Inter,system-ui,sans-serif" }, svg);
+      var g = mk("g", { "font-size": "11", fill: "#5b6575", "font-family": "Inter,system-ui,sans-serif" }, svg);
       for (var v = y0; v <= y1 + st / 2; v += st) {
         var yy = Y(v);
-        mk("line", { x1: m.l - (o.bars ? bw / 2 + 4 : 0), x2: W - m.r + (o.bars ? bw / 2 + 4 : 0), y1: yy, y2: yy, stroke: Math.abs(v) < st / 1e6 ? "#9a9fa7" : "#ebe8e1", "stroke-width": 1 }, g);
+        mk("line", { x1: m.l - (o.bars ? bw / 2 + 4 : 0), x2: W - m.r + (o.bars ? bw / 2 + 4 : 0), y1: yy, y2: yy, stroke: Math.abs(v) < st / 1e6 ? "#8f99a8" : "#ebe8e1", "stroke-width": 1 }, g);
         var t = mk("text", { x: 4, y: yy + 4 }, g); t.textContent = o.yTick ? o.yTick(v) : (Math.abs(v) < st / 1e6 ? "0" : +v.toFixed(4) + (o.yUnit === undefined ? "%" : o.yUnit));
       }
       var ticks = o.xTicks || (o.xType === "time" ? timeTicks(x0, x1) : null);
@@ -83,8 +83,8 @@
         t.textContent = o.xLabel ? o.xLabel(tx) : o.xType === "time" ? timeLabel(tx, x1 - x0) : tx;
       });
       (o.ref || []).forEach(function (r) {
-        mk("line", { x1: m.l, x2: W - m.r, y1: Y(r.y), y2: Y(r.y), stroke: "#15171b", "stroke-dasharray": "3 4", "stroke-width": 1 }, svg);
-        var t = mk("text", { x: W - m.r, y: Y(r.y) - 5, "text-anchor": "end", "font-size": "11", fill: "#15171b", "font-family": "Inter,system-ui,sans-serif" }, svg);
+        mk("line", { x1: m.l, x2: W - m.r, y1: Y(r.y), y2: Y(r.y), stroke: "#0c1a2e", "stroke-dasharray": "3 4", "stroke-width": 1 }, svg);
+        var t = mk("text", { x: W - m.r, y: Y(r.y) - 5, "text-anchor": "end", "font-size": "11", fill: "#0c1a2e", "font-family": "Inter,system-ui,sans-serif" }, svg);
         t.textContent = r.label;
       });
       o.series.forEach(function (s, i) {
@@ -101,7 +101,7 @@
         if (s.dots) ok.forEach(function (p) { mk("circle", { cx: X(p[0]), cy: Y(p[1]), r: 3, fill: s.color }, svg); });
       });
       // hover
-      var guide = mk("line", { y1: m.t, y2: H - m.b, stroke: "#15171b", "stroke-width": 1, opacity: 0 }, svg);
+      var guide = mk("line", { y1: m.t, y2: H - m.b, stroke: "#0c1a2e", "stroke-width": 1, opacity: 0 }, svg);
       var dots = o.series.map(function (s) { return mk("circle", { r: 4, fill: s.color, stroke: "#fff", "stroke-width": 1.5, opacity: 0 }, svg); });
       var tip = document.createElement("div"); tip.className = "tip"; el.appendChild(tip);
       var allX = []; o.series.forEach(function (s) { s.points.forEach(function (p) { if (p[0] >= x0 && p[0] <= x1) allX.push(p[0]); }); });

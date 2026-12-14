@@ -7,7 +7,7 @@
   "use strict";
   var LOCAL = "/apps/workbench/data.json";
   var RAW = "https://raw.githubusercontent.com/hammaadmondal/hammaadmondal.github.io/main/apps/workbench/data.json";
-  var C = { green: "#1e5c4e", ink: "#15171b", blue: "#3b6ea5", amber: "#b5731c", grey: "#9a9fa7", plum: "#7a4e7e" };
+  var C = { green: "#1f4fb4", ink: "#0c1a2e", blue: "#6e7f99", amber: "#b5731c", grey: "#8f99a8", plum: "#7a4e7e" };
   var PEER_COLORS = [C.ink, C.blue, C.amber, C.plum, C.grey];
   var $ = function (id) { return document.getElementById(id); };
   var D = null, cur = null, years = 1;
@@ -274,7 +274,7 @@
     var X = function (v) { return lw + 10 + (v - lo) / (hi - lo) * (W - lw - 24); };
     var svg = mk("svg", { viewBox: "0 0 " + W + " " + H, role: "img", "aria-label": "Valuation range per share" });
     el.insertBefore(svg, el.querySelector(".src"));
-    var g = mk("g", { "font-family": "Inter,system-ui,sans-serif", "font-size": 11, fill: "#686d74" }, svg);
+    var g = mk("g", { "font-family": "Inter,system-ui,sans-serif", "font-size": 11, fill: "#5b6575" }, svg);
     var step = (function (span) { var raw = span / 5, mg = Math.pow(10, Math.floor(Math.log10(raw))), r = raw / mg; return (r < 1.5 ? 1 : r < 3 ? 2 : r < 7 ? 5 : 10) * mg; })(hi - lo);
     for (var v = Math.ceil(lo / step) * step; v <= hi; v += step) {
       mk("line", { x1: X(v), x2: X(v), y1: top, y2: H - 24, stroke: "#ebe8e1" }, g);
@@ -282,16 +282,16 @@
     }
     bars.forEach(function (b, i) {
       var y = top + i * rowH + (narrow ? 18 : 8);
-      var t = mk("text", { x: narrow ? lw + 10 : 0, y: narrow ? y - 5 : y + 15, fill: "#17191d", "font-size": 12 }, g); t.textContent = b.name;
-      mk("rect", { x: X(b.lo), y: y, width: Math.max(X(b.hi) - X(b.lo), 2), height: 22, fill: i === 0 ? "#c9ccd1" : "#9fc7b9" }, svg);
-      if (b.mid != null) mk("line", { x1: X(b.mid), x2: X(b.mid), y1: y - 2, y2: y + 24, stroke: "#174a3f", "stroke-width": 2 }, svg);
-      var lab = mk("text", { x: X(b.hi) + 6, y: y + 15, "font-size": 11, fill: "#2c3036", "font-family": "Inter,system-ui,sans-serif" }, svg);
+      var t = mk("text", { x: narrow ? lw + 10 : 0, y: narrow ? y - 5 : y + 15, fill: "#0f1c2f", "font-size": 12 }, g); t.textContent = b.name;
+      mk("rect", { x: X(b.lo), y: y, width: Math.max(X(b.hi) - X(b.lo), 2), height: 22, fill: i === 0 ? "#c5cedb" : "#a9c1ec" }, svg);
+      if (b.mid != null) mk("line", { x1: X(b.mid), x2: X(b.mid), y1: y - 2, y2: y + 24, stroke: "#183e8f", "stroke-width": 2 }, svg);
+      var lab = mk("text", { x: X(b.hi) + 6, y: y + 15, "font-size": 11, fill: "#283445", "font-family": "Inter,system-ui,sans-serif" }, svg);
       lab.textContent = NF2.format(b.lo) + " – " + NF2.format(b.hi);
       if (X(b.hi) + 90 > W) { lab.setAttribute("x", X(b.lo) - 6); lab.setAttribute("text-anchor", "end"); }
       var tt = mk("title", {}, svg.lastChild); tt.textContent = b.note;
     });
-    mk("line", { x1: X(px), x2: X(px), y1: top - 4, y2: H - 24, stroke: "#15171b", "stroke-dasharray": "4 3", "stroke-width": 1.5 }, svg);
-    var pl = mk("text", { x: X(px) + 4, y: top + 4, "font-size": 11, fill: "#15171b", "font-family": "Inter,system-ui,sans-serif" }, svg);
+    mk("line", { x1: X(px), x2: X(px), y1: top - 4, y2: H - 24, stroke: "#0c1a2e", "stroke-dasharray": "4 3", "stroke-width": 1.5 }, svg);
+    var pl = mk("text", { x: X(px) + 4, y: top + 4, "font-size": 11, fill: "#0c1a2e", "font-family": "Inter,system-ui,sans-serif" }, svg);
     pl.textContent = "Price " + NF2.format(px) + " " + T;
     if (X(px) + 110 > W) { pl.setAttribute("x", X(px) - 4); pl.setAttribute("text-anchor", "end"); }
     $("ffList").innerHTML = bars.map(function (b) { return "<li><b>" + b.name + ":</b> " + money(b.lo, T) + " to " + money(b.hi, T) + (b.mid != null ? ", median " + money(b.mid, T) : "") + ". <span class=\"muted\">" + esc(b.note) + "</span></li>"; }).join("");
