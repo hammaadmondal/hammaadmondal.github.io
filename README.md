@@ -15,6 +15,15 @@ Everything I publish on finance: sell-side-style equity research with full model
 - Building and automating data pipelines from central bank and statistics office APIs
 - Designing and shipping a static website end to end (HTML, CSS, JavaScript, GitHub Pages, GitHub Actions)
 
+## Recently added (14 Dec 2026)
+
+- **Comps screener** (`/apps/screener/`): all workbench companies on one table, peer-group medians, outliers flagged with Tukey's rule, CSV export
+- **Earnings quality** in the stock workbench: accruals ratio and cash conversion against peers, with a plain-language explainer
+- **Reverse DCF** on the Ryanair report: what long-run growth the share price implies, using the model's own cash flows
+- **Track record** (`/reports/track-record/`): every published call against the share price and a benchmark since
+- **Catalyst calendar** (`/reports/calendar/`): sourced results and central bank dates, estimates flagged
+- Site-wide palette refresh: ink navy, warm paper, one blue accent
+
 ## Research coverage
 
 Prices and targets as at the publication date shown. They are not updated after publication.
