@@ -117,6 +117,45 @@
 <p class="legend">Late cases reach the base fare level in FY29 (one year late) or FY30 (two years late), then follow the base path. Each case changes fares only: fuel stays on the base path (+25% in FY28), and traffic, other costs and capex are unchanged. Upside is against &euro;25.24. The full table, with margins, is in the report (section 10) and on the Scenarios sheet of the model.</p>
 </section>
 
+<section class="section wrap" id="reverse-dcf">
+<div class="section-head"><div><p class="kicker">Reverse DCF</p><h2>What is the share price assuming?</h2></div><p>Interactive. Uses the model&rsquo;s own cash flows.</p></div>
+<p class="muted" style="max-width:48rem">A normal DCF starts from forecasts and ends with a value. A reverse DCF starts from the price and asks what the forecasts would have to be to justify it. Keep my FY27&ndash;FY34 cash flows and solve for the long-run growth rate the price implies, or keep 2.5% growth and solve for how much lower every forecast cash flow would have to be.</p>
+<div class="rdcf">
+<div class="rdcf-ctrl formula">
+<label class="rd-l" for="rdPx">Share price <output id="rdPxO"></output></label>
+<input type="range" id="rdPx" min="12" max="48" step="0.01" value="25.24">
+<div class="rd-btns"><button type="button" class="btn" data-px="25.24">Report date: &euro;25.24</button><button type="button" class="btn" id="rdLatest" hidden></button></div>
+<label class="rd-l" for="rdW">WACC <output id="rdWO"></output></label>
+<input type="range" id="rdW" min="0.07" max="0.11" step="any" value="0.088380625">
+<div class="rd-btns"><button type="button" class="btn" id="rdWBase">Base WACC: 8.84%</button></div>
+<p class="small muted" style="margin:6px 0 0">Base 8.84%: 5% debt weight, cost of equity 9.09% (risk-free 3.63% + beta 1.04 &times; ERP 5.25%).</p>
+</div>
+<div class="rdcf-out">
+<div class="rd-tiles">
+<div class="tile"><span class="l">Implied growth after FY34</span><div class="v" id="rdG"></div><div class="d">Per year, forever. My base case: 2.5%</div></div>
+<div class="tile"><span class="l">Implied change to every forecast cash flow</span><div class="v" id="rdK"></div><div class="d">Holding growth at 2.5%</div></div>
+<div class="tile"><span class="l">DCF value at this WACC</span><div class="v" id="rdV"></div><div class="d">My forecasts, g = 2.5%</div></div>
+</div>
+<div class="chart" id="rdChart"><div class="chart-head"><h3>Implied long-run growth at each share price</h3></div><p class="src">Implied perpetual growth after FY34 (%), at the WACC selected. Dashed line: my 2.5% base case. Source: author model (Ryanair_model_public.xlsx, Valuation sheet), 17 Nov 2026.</p></div>
+</div>
+</div>
+<div class="grid2" style="margin-top:22px">
+<div class="formula">
+<p class="small muted" style="margin:14px 0 6px">In words: the price, plus Ryanair&rsquo;s net cash taken off, gives the enterprise value the market is paying. Take away what the FY27&ndash;FY34 cash flows are worth today; the rest has to come from the terminal value.</p>
+<math display="block" class="eq"><mrow><msub><mtext>PV</mtext><mtext>TV</mtext></msub><mo>=</mo><mo>(</mo><mi>P</mi><mo>&#215;</mo><mi>N</mi><mo>&#8722;</mo><mtext>Net cash</mtext><mo>)</mo><mo>&#8722;</mo><munderover><mo>&#8721;</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><mi>T</mi></munderover><mfrac><msub><mtext>FCF</mtext><mi>t</mi></msub><msup><mrow><mo>(</mo><mn>1</mn><mo>+</mo><mtext>WACC</mtext><mo>)</mo></mrow><mi>t</mi></msup></mfrac></mrow></math>
+<p class="small muted" style="margin:10px 0 6px">Then turn the terminal value back into the growth rate that produces it, using the same formula as the DCF (next year&rsquo;s cash flow divided by the gap between the discount rate and growth):</p>
+<math display="block" class="eq"><mrow><msub><mtext>TV</mtext><mi>T</mi></msub><mo>=</mo><mfrac><mrow><msub><mtext>FCF</mtext><mi>T</mi></msub><mo>(</mo><mn>1</mn><mo>+</mo><mi>g</mi><mo>)</mo></mrow><mrow><mtext>WACC</mtext><mo>&#8722;</mo><mi>g</mi></mrow></mfrac></mrow></math>
+<p class="small muted" style="margin:8px 0 4px">Rearranged for growth:</p>
+<math display="block" class="eq"><mrow><mi>g</mi><mo>=</mo><mfrac><mrow><msub><mtext>TV</mtext><mi>T</mi></msub><mo>&#215;</mo><mtext>WACC</mtext><mo>&#8722;</mo><msub><mtext>FCF</mtext><mi>T</mi></msub></mrow><mrow><msub><mtext>TV</mtext><mi>T</mi></msub><mo>+</mo><msub><mtext>FCF</mtext><mi>T</mi></msub></mrow></mfrac></mrow></math>
+</div>
+<div class="formula">
+<p style="margin-top:14px" id="rdRead"></p>
+<p class="small muted">Inputs, all from the published model (Valuation sheet, 17 Nov 2026): unlevered free cash flow FY27E&ndash;FY34E of &euro;1,325m, &euro;807m, &euro;1,147m, &euro;1,624m, &euro;1,933m, &euro;2,299m, &euro;2,683m and &euro;3,211m (FY27 counted from the valuation date only, 0.37 of a year); terminal cash flow &euro;3,226m after the mid-cycle normalisation; net cash &euro;2,009m; 1,037.6m shares. At the base WACC and &euro;25.24 this page reproduces the model&rsquo;s figures: DCF value &euro;37.97 a share.</p>
+<p class="small muted" id="rdLatestNote"></p>
+</div>
+</div>
+</section>
+
 <section class="section wrap">
 <h2>Downloads</h2>
 <p><a class="btn" href="/reports/files/Ryanair_Initiation_17Nov2026.pdf">Full report (PDF, 11 pages)</a><a class="btn" href="/reports/files/Ryanair_model_public.xlsx">Excel model</a></p>
@@ -145,5 +184,6 @@
 </div>
 </div>
 </footer>
+<script src="/reports/ryanair/reverse-dcf.js"></script>
 </body>
 </html>
