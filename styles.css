@@ -231,7 +231,8 @@ footer p{margin:0;max-width:46rem}
   .masthead{position:static}
   .masthead .wrap{height:auto;flex-direction:column;align-items:flex-start;gap:10px;padding-top:14px;padding-bottom:12px}
   .brand small{display:none}
-  .nav{gap:22px;flex-wrap:wrap}
+  .nav{gap:20px;flex-wrap:nowrap;overflow-x:auto;width:100%;padding-bottom:4px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 86%,transparent);mask-image:linear-gradient(90deg,#000 86%,transparent)}
+  .nav::-webkit-scrollbar{display:none}
   .hero{padding-top:52px;padding-bottom:52px}
   .grid3,.grid2{grid-template-columns:1fr;gap:20px}
   .rbox{grid-template-columns:repeat(2,1fr)}
@@ -552,3 +553,9 @@ table.peers thead th{white-space:normal;vertical-align:bottom;line-height:1.35}
 .tile .v .v-sm{font-size:1.2rem;white-space:nowrap}
 .src-line code{word-break:break-all}
 @media (max-width:760px){.wb-lede{display:none}}
+
+/* portrait (identity bar + about) */
+.brand .portrait{width:34px;height:34px;border-radius:50%;object-fit:cover;border:1px solid rgba(255,255,255,.35);flex:none}
+.about-hero{display:grid;grid-template-columns:1fr auto;gap:48px;align-items:center}
+.about-hero .headshot{width:200px;height:200px;border-radius:50%;object-fit:cover;border:3px solid rgba(255,255,255,.14);box-shadow:0 12px 32px rgba(0,0,0,.35)}
+@media (max-width:720px){.about-hero{grid-template-columns:1fr;gap:24px}.about-hero .headshot{width:132px;height:132px;order:-1}}
