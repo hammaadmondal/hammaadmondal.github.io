@@ -5,108 +5,14 @@
    computed in the browser from that file; nothing is typed in by hand. */
 (function () {
   "use strict";
-  var LOCAL = "/apps/workbench/data.json";
-  var RAW = "https://raw.githubusercontent.com/hammaadmondal/hammaadmondal.github.io/main/apps/workbench/data.json";
   var C = { green: "#1f4fb4", ink: "#0c1a2e", blue: "#6e7f99", amber: "#b5731c", grey: "#8f99a8", plum: "#7a4e7e" };
   var PEER_COLORS = [C.ink, C.blue, C.amber, C.plum, C.grey];
   var $ = function (id) { return document.getElementById(id); };
   var D = null, cur = null, years = 1;
-  var ts = function (d) { return Date.parse(d + "T00:00:00Z"); };
-  var MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-  var day = function (iso) { if (!iso) return "n/a"; var p = iso.slice(0, 10).split("-"); return +p[2] + " " + MON[+p[1] - 1] + " " + p[0]; };
-  var fyLabel = function (end) { var p = end.split("-"); return "FY " + MON[+p[1] - 1] + "-" + p[0].slice(2); };
-  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
-
-  /* ---------- numbers ---------- */
-  var nf = function (d) { return new Intl.NumberFormat("en-IE", { minimumFractionDigits: d, maximumFractionDigits: d }); };
-  var NF0 = nf(0), NF1 = nf(1), NF2 = nf(2);
-  function money(v, ccy, d) {
-    if (v == null || !isFinite(v)) return "n/a";
-    try { return new Intl.NumberFormat("en-IE", { style: "currency", currency: ccy, minimumFractionDigits: d == null ? 2 : d, maximumFractionDigits: d == null ? 2 : d }).format(v); }
-    catch (e) { return ccy + " " + nf(d == null ? 2 : d).format(v); }
-  }
-  function big(v, ccy) { // market caps: bn with 1dp
-    if (v == null || !isFinite(v)) return "n/a";
-    return money(v / 1e9, ccy, 1) + "bn";
-  }
-  var mn = function (v) { return v == null || !isFinite(v) ? "n/a" : (v < 0 ? "(" + NF0.format(-v / 1e6) + ")" : NF0.format(v / 1e6)); };
-  var pct = function (v, d) { return v == null || !isFinite(v) ? "n/a" : (v < 0 ? "−" : "") + nf(d == null ? 1 : d).format(Math.abs(v * 100)) + "%"; };
-  var mult = function (v) { return v == null || !isFinite(v) ? "n/a" : NF1.format(v) + "x"; };
-  var lev = function (v) { return v == null || !isFinite(v) ? "n/a" : v < 0 ? "Net cash" : NF1.format(v) + "x"; };
-  var nm = function (c) { return (c.quote && c.quote.name) || c.name; };
-  var sgn = function (v) { return v == null || !isFinite(v) ? "" : v > 0 ? "up" : v < 0 ? "down" : ""; };
-
-  /* ---------- FX ---------- */
-  // ECB rates are units of currency per 1 EUR. Yahoo quotes London lines in pence (GBp).
-  function rate(ccy) { var r = D.fx[ccy]; return r ? r.rate : null; }
-  function conv(v, from, to) {
-    if (v == null) return null;
-    if (from === "GBp") { v = v / 100; from = "GBP"; }
-    if (from === to) return v;
-    var a = rate(from), b = rate(to);
-    return a && b ? v / a * b : null;
-  }
-  var tradeCcy = function (q) { return q.currency === "GBp" ? "GBP" : q.currency; };
-
-  /* ---------- per-company metrics ---------- */
-  function metrics(c) {
-    if (!c || !c.years || !c.years.length || !c.quote) return null;
-    var ys = c.years.map(function (y) {
-      var o = Object.assign({}, y);
-      o.ebitda = y.ebit != null && y.da != null ? y.ebit + y.da : null;
-      o.fcf = y.cfo != null && y.capex != null ? y.cfo - Math.abs(y.capex) : null;
-      o.net_debt = y.debt_total != null && y.cash != null ? y.debt_total - y.cash : null;
-      return o;
-    });
-    for (var i = 0; i < ys.length; i++) {
-      var p = ys[i - 1], y = ys[i];
-      y.growth = p && p.revenue && y.revenue != null ? y.revenue / p.revenue - 1 : null;
-      y.ebitda_m = y.revenue && y.ebitda != null ? y.ebitda / y.revenue : null;
-      y.ebit_m = y.revenue && y.ebit != null ? y.ebit / y.revenue : null;
-      y.net_m = y.revenue && y.net_income != null ? y.net_income / y.revenue : null;
-      y.roe = p && y.net_income != null && y.equity != null && p.equity != null && y.equity + p.equity > 0 ? y.net_income / ((y.equity + p.equity) / 2) : null;
-      y.nd_ebitda = y.ebitda && y.ebitda > 0 && y.net_debt != null ? y.net_debt / y.ebitda : null;
-      y.fcf_conv = y.fcf != null && y.net_income && y.net_income > 0 ? y.fcf / y.net_income : null;
-      y.capex_s = y.capex != null && y.revenue ? Math.abs(y.capex) / y.revenue : null;
-      y.payout = y.dividends != null && y.net_income && y.net_income > 0 ? Math.abs(y.dividends) / y.net_income : null;
-    }
-    var L = ys[ys.length - 1];
-    var R = c.currency, q = c.quote, T = tradeCcy(q);
-    var px = conv(q.price, q.currency, R);
-    // Shares: cover-page count if it agrees with net income / diluted EPS within 25%, else the implied count.
-    var implied = L.net_income && L.eps ? L.net_income / L.eps : null;
-    if (implied != null && implied <= 0) implied = null;
-    var dei = c.sharesDei && c.sharesDei.val, shares = null, shSrc = "";
-    if (dei && implied && Math.abs(dei / implied - 1) < 0.25) { shares = dei; shSrc = "cover page of the " + c.sharesDei.form + " (as at " + day(c.sharesDei.date) + ")"; }
-    else if (implied) { shares = implied; shSrc = "net income ÷ diluted EPS, " + fyLabel(L.end) + (dei ? " (cover-page count did not reconcile)" : ""); }
-    else if (L.dil_shares) { shares = L.dil_shares; shSrc = "weighted average diluted shares, " + fyLabel(L.end); }
-    else if (dei) { shares = dei; shSrc = "cover page of the " + c.sharesDei.form; }
-    var mcap = px != null && shares ? px * shares : null;
-    var ev = mcap != null && L.net_debt != null ? mcap + L.net_debt : null;
-    var m = {
-      c: c, ys: ys, L: L, R: R, T: T, px: px, shares: shares, shSrc: shSrc, mcap: mcap, ev: ev,
-      pe: L.eps > 0 && px != null ? px / L.eps : null,
-      ev_ebitda: ev != null && L.ebitda > 0 ? ev / L.ebitda : null,
-      ev_sales: ev != null && L.revenue > 0 ? ev / L.revenue : null,
-      fcf_yield: mcap && L.fcf != null ? L.fcf / mcap : null,
-      div_yield: mcap && L.dividends != null ? Math.abs(L.dividends) / mcap : null
-    };
-    if (m.pe != null && (m.pe > 150)) m.pe = null;
-    if (m.ev_ebitda != null && (m.ev_ebitda > 100)) m.ev_ebitda = null;
-    var w = q.weekly || [];
-    var back = function (days) { var lim = ts(q.asOf) - days * 864e5, best = null; w.forEach(function (o) { if (ts(o[0]) <= lim) best = o; }); return best; };
-    var y1 = back(365);
-    m.ret1y = y1 ? q.price / y1[1] - 1 : null;
-    return m;
-  }
-
-  /* ---------- stats ---------- */
-  function quantile(a, p) {
-    var s = a.slice().sort(function (x, y) { return x - y; });
-    if (!s.length) return null;
-    var i = (s.length - 1) * p, lo = Math.floor(i), hi = Math.ceil(i);
-    return s[lo] + (s[hi] - s[lo]) * (i - lo);
-  }
+  var K = window.WBCore;
+  var ts = K.ts, day = K.day, fyLabel = K.fyLabel, esc = K.esc, nf = K.nf, NF0 = K.NF0, NF1 = K.NF1, NF2 = K.NF2;
+  var money = K.money, big = K.big, mn = K.mn, pct = K.pct, mult = K.mult, lev = K.lev, nm = K.nm, sgn = K.sgn;
+  var conv = K.conv, metrics = K.metrics, quantile = K.quantile;
 
   /* ---------- rendering ---------- */
   function render(tk) {
@@ -119,7 +25,7 @@
     $("q").value = tk;
     document.title = nm(c) + " (" + tk + ") | Stock workbench | Hammaad Mondal";
     var peers = Object.keys(D.companies).filter(function (k) { return k !== tk && D.companies[k].group === c.group; }).map(function (k) { return metrics(D.companies[k]); }).filter(Boolean);
-    head(m); tiles(m); financials(m); ratios(m); peerTable(m, peers); valuation(m, peers); priceCharts(m, peers);
+    head(m); tiles(m); financials(m); ratios(m); earningsQuality(m, peers); peerTable(m, peers); valuation(m, peers); priceCharts(m, peers);
     document.querySelectorAll(".uni a").forEach(function (a) { a.setAttribute("aria-current", a.dataset.t === tk ? "true" : "false"); });
   }
 
@@ -206,6 +112,32 @@
       { label: "Capex ÷ revenue", f: function (y) { return pct(y.capex_s); } },
       { label: "Dividend payout", f: function (y) { return pct(y.payout, 0); } }
     ], "Ratio");
+  }
+
+
+  /* ---------- earnings quality ---------- */
+  // Thresholds are rules of thumb, not tests: they decide which sentence the summary shows.
+  var ACCR_HI = 0.05, CONV_LO = 0.8;
+  function earningsQuality(m, peers) {
+    var R = m.R;
+    table("tEQ", m, [
+      { label: "Net income", f: function (y) { return mn(y.net_income); } },
+      { label: "Operating cash flow", f: function (y) { return mn(y.cfo); } },
+      { label: "Accruals (net income − op. cash flow)", f: function (y) { return mn(y.accruals); }, strong: true },
+      { label: "Accruals ratio (÷ average assets)", f: function (y) { return '<span class="' + (y.accr_ratio > ACCR_HI ? "flag" : "") + '">' + pct(y.accr_ratio) + "</span>"; }, strong: true },
+      { label: "Cash conversion (op. cash flow ÷ net income)", f: function (y) { return y.net_income != null && y.net_income <= 0 ? "n/m" : '<span class="' + (y.cash_conv != null && y.cash_conv < CONV_LO ? "flag" : "") + '">' + mult(y.cash_conv) + "</span>"; } },
+      { label: "Free cash flow ÷ net income", f: function (y) { return y.net_income != null && y.net_income <= 0 ? "n/m" : mult(y.fcf_conv); } }
+    ], R + " m");
+    var pv = function (get) { var v = peers.map(get).filter(function (v) { return v != null && isFinite(v); }); return v.length ? quantile(v, 0.5) : null; };
+    var pA = pv(function (x) { return x.accr; }), pC = pv(function (x) { return x.cash_conv; });
+    var L = m.L, lines = [];
+    if (m.accr == null) lines.push("The accruals ratio cannot be calculated for " + fyLabel(L.end) + " because a figure is missing from the filing data.");
+    else if (m.accr > ACCR_HI) lines.push("<b>Worth a closer look.</b> In " + fyLabel(L.end) + " reported profit ran ahead of operating cash by " + pct(m.accr) + " of average assets. Before trusting the earnings, check the cash flow statement for rising receivables, inventory build or capitalised costs.");
+    else if (m.accr < -ACCR_HI) lines.push("<b>Cash ahead of profit.</b> Operating cash flow exceeded net income by " + pct(-m.accr) + " of average assets in " + fyLabel(L.end) + ". That is usually a good sign, but check why: heavy depreciation, customer prepayments (airlines, software) or a working-capital release can each explain it, and a release does not repeat.");
+    else lines.push("<b>No red flag on this test.</b> Profit and operating cash flow were broadly in line in " + fyLabel(L.end) + " (accruals " + pct(m.accr) + " of average assets).");
+    if (m.cash_conv != null) lines.push("Cash conversion was " + mult(m.cash_conv) + (pC != null ? " against a peer median of " + mult(pC) : "") + "; the accruals ratio compares with a peer median of " + (pA != null ? pct(pA) : "n/a") + ". Average accruals ratio over the years shown: " + pct(m.accr_avg) + ".");
+    $("eqNote").innerHTML = lines.map(function (l) { return "<p>" + l + "</p>"; }).join("");
+    $("eqSrc").textContent = "Source: SEC EDGAR XBRL company facts (net income, operating cash flow and total assets as filed), pulled " + day(D.updated) + ". Accruals here are the cash-flow version: net income minus operating cash flow, scaled by the average of opening and closing total assets. Flags: accruals ratio above +5% or cash conversion below 0.8x. These are screening rules of thumb, not accounting judgements. n/m = not meaningful (loss-making year).";
   }
 
   function peerTable(m, peers) {
@@ -340,15 +272,11 @@
   }
   function fromHash() { var t = decodeURIComponent(location.hash.slice(1)) || "RYA"; render(resolve(t)); }
 
-  function grab(u) { return fetch(u + "?t=" + Date.now(), { cache: "no-store" }).then(function (r) { if (!r.ok) throw r.status; return r.json(); }); }
-  Promise.allSettled([grab(LOCAL), grab(RAW)]).then(function (res) {
-    var ok = res.filter(function (r) { return r.status === "fulfilled" && r.value && r.value.companies; }).map(function (r) { return r.value; });
+  K.load().then(function (data) {
     var st = $("status");
-    if (!ok.length) { st.textContent = "Company data is not available yet. It is rebuilt every weekday; please check back shortly."; st.classList.add("err"); return; }
-    ok.sort(function (a, b) { return b.updated.localeCompare(a.updated); });
-    D = ok[0];
-    var u = new Date(D.updated.replace("Z", ":00Z"));
-    st.textContent = Object.keys(D.companies).length + " companies. Data rebuilt " + fmtDay(u.getTime()) + ", " + String(u.getUTCHours()).padStart(2, "0") + ":" + String(u.getUTCMinutes()).padStart(2, "0") + " UTC.";
+    if (!data) { st.textContent = "Company data is not available yet. It is rebuilt every weekday; please check back shortly."; st.classList.add("err"); return; }
+    D = data;
+    st.textContent = Object.keys(D.companies).length + " companies. Data rebuilt " + K.builtAt(D) + ".";
     if (D.errors && D.errors.length) $("fails").textContent = "At the last rebuild " + D.errors.length + " item(s) could not be refreshed and show their previous values.";
     universe(); fromHash();
     if (window.matchMedia("(min-width: 761px)").matches) $("uniBox").open = true;

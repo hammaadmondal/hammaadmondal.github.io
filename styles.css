@@ -559,3 +559,12 @@ table.peers thead th{white-space:normal;vertical-align:bottom;line-height:1.35}
 .about-hero{display:grid;grid-template-columns:1fr auto;gap:48px;align-items:center}
 .about-hero .headshot{width:200px;height:200px;border-radius:50%;object-fit:cover;border:3px solid rgba(255,255,255,.14);box-shadow:0 12px 32px rgba(0,0,0,.35)}
 @media (max-width:720px){.about-hero{grid-template-columns:1fr;gap:24px}.about-hero .headshot{width:132px;height:132px;order:-1}}
+
+/* earnings quality */
+.eq-grid{display:grid;grid-template-columns:1fr;gap:22px}
+.eq-explain{display:grid;grid-template-columns:1fr 1fr;gap:8px 36px;padding:18px 22px}
+.eq-explain>#eqNote{grid-row:span 3}
+.eq-explain p{margin:0 0 10px}
+.flag{color:#9b2c2c;font-weight:600}
+.flag::after{content:" \25B2";font-size:.7em;vertical-align:.15em}
+@media (max-width:900px){.eq-explain{grid-template-columns:1fr}.eq-explain>#eqNote{grid-row:auto}}

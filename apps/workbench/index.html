@@ -79,6 +79,20 @@
 <div class="table-wrap"><table class="fin" id="tRat"></table></div>
 </section>
 
+<section class="wrap section" id="earnings-quality">
+<div class="section-head"><div><p class="kicker">Earnings quality</p><h2>Is the profit turning into cash?</h2></div><p>Calculated from the financials above.</p></div>
+<div class="eq-grid">
+<div><div class="table-wrap"><table class="fin" id="tEQ"></table></div></div>
+<div class="formula eq-explain">
+<div id="eqNote"></div>
+<p class="small muted" style="margin:14px 0 4px">In words: accruals are the part of reported profit that has not come through as operating cash. Scale them by the assets the business runs on, so companies of different sizes compare.</p>
+<math display="block" class="eq"><mrow><mtext>Accruals ratio</mtext><mo>=</mo><mfrac><mrow><mtext>Net income</mtext><mo>&#8722;</mo><mtext>Operating cash flow</mtext></mrow><mrow><mo>(</mo><msub><mtext>Assets</mtext><mrow><mi>t</mi><mo>&#8722;</mo><mn>1</mn></mrow></msub><mo>+</mo><msub><mtext>Assets</mtext><mi>t</mi></msub><mo>)</mo><mo>/</mo><mn>2</mn></mrow></mfrac></mrow></math>
+<p class="small muted" style="margin:10px 0 0">Why it matters: profit depends on estimates (revenue recognition, provisions, what gets capitalised); cash does not. When profit keeps running ahead of cash, the estimates are doing the work. That is the first thing an auditor tests, and research on US stocks since Sloan (1996) finds high-accrual companies tend to see earnings fall back.</p>
+</div>
+</div>
+<p class="src-line" id="eqSrc"></p>
+</section>
+
 <section class="wrap section">
 <div class="section-head"><div><p class="kicker">Relative value</p><h2>Peers</h2></div><p>Trailing multiples on the last reported fiscal year.</p></div>
 <div class="table-wrap"><table class="fin peers stack" id="tPeers"></table></div>
@@ -134,6 +148,7 @@
 </footer>
 <script src="/tools/chart.js"></script>
 <script src="/reports/data.js"></script>
+<script src="/apps/workbench/core.js"></script>
 <script src="/apps/workbench/workbench.js"></script>
 </body>
 </html>
